@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  blockchain:
+    image: trufflesuite/ganache
+    ports:
+      - "8545:8545"
+
+  deployer:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    depends_on:
+      - blockchain
+    environment:
+      - NODE_ENV=production
+    tty: true
